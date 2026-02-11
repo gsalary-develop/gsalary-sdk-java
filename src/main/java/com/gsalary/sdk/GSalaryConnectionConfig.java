@@ -1,6 +1,7 @@
 package com.gsalary.sdk;
 
 import com.gsalary.sdk.exceptions.ClientConfigException;
+import com.gsalary.sdk.http.GSalaryHttpClient;
 import com.gsalary.sdk.secure.RSAAlgorithm;
 
 import java.io.ByteArrayInputStream;
@@ -16,6 +17,16 @@ public class GSalaryConnectionConfig {
     private String appid;
     private PrivateKey clientPrivateKey;
     private PublicKey serverPublicKey;
+    private GSalaryHttpClient httpClient;
+
+    public GSalaryHttpClient getHttpClient() {
+        return httpClient;
+    }
+
+    public GSalaryConnectionConfig setHttpClient(GSalaryHttpClient httpClient) {
+        this.httpClient = httpClient;
+        return this;
+    }
 
     public GSalaryConnectionConfig setAppid(String appid) {
         this.appid = appid;

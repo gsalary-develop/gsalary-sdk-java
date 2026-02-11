@@ -22,6 +22,37 @@ GSalaryConnectionConfig config = new GSalaryConnectionConfig()
 GSalaryClient client = new GSalaryClient(config);
 ```
 
+## HTTP 客户端与连接池
+
+默认情况下，SDK 使用 `HttpURLConnection`。为了获得更好的性能和连接池支持，您可以使用 Apache HttpClient 5：
+
+1. 在项目中添加 Apache HttpClient 5 依赖：
+```xml
+<dependency>
+    <groupId>org.apache.httpcomponents.client5</groupId>
+    <artifactId>httpclient5</artifactId>
+    <version>5.3.1</version>
+</dependency>
+```
+
+2. 在 `GSalaryConnectionConfig` 中配置使用 `ApacheGSalaryHttpClient`：
+```java
+import com.gsalary.sdk.http.ApacheGSalaryHttpClient;
+
+GSalaryConnectionConfig config = new GSalaryConnectionConfig()
+        // ... 其他配置
+        .setHttpClient(new ApacheGSalaryHttpClient());
+GSalaryClient client = new GSalaryClient(config);
+```
+
+您也可以向 `ApacheGSalaryHttpClient` 提供自定义的 `CloseableHttpClient` 实例：
+```java
+CloseableHttpClient customClient = HttpClients.custom()
+        .setConnectionManager(poolingManager)
+        .build();
+config.setHttpClient(new ApacheGSalaryHttpClient(customClient));
+```
+
 ## 请求接口
 
 ### POST请求案例

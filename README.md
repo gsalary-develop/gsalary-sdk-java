@@ -22,6 +22,37 @@ GSalaryConnectionConfig config = new GSalaryConnectionConfig()
 GSalaryClient client = new GSalaryClient(config);
 ```
 
+## HTTP Client and Connection Pooling
+
+By default, the SDK uses `HttpURLConnection`. For better performance and connection pooling, you can use Apache HttpClient 5:
+
+1. Add the Apache HttpClient 5 dependency to your project:
+```xml
+<dependency>
+    <groupId>org.apache.httpcomponents.client5</groupId>
+    <artifactId>httpclient5</artifactId>
+    <version>5.3.1</version>
+</dependency>
+```
+
+2. Configure `GSalaryConnectionConfig` to use `ApacheGSalaryHttpClient`:
+```java
+import com.gsalary.sdk.http.ApacheGSalaryHttpClient;
+
+GSalaryConnectionConfig config = new GSalaryConnectionConfig()
+        // ... other config
+        .setHttpClient(new ApacheGSalaryHttpClient());
+GSalaryClient client = new GSalaryClient(config);
+```
+
+You can also provide your own `CloseableHttpClient` instance to `ApacheGSalaryHttpClient`:
+```java
+CloseableHttpClient customClient = HttpClients.custom()
+        .setConnectionManager(poolingManager)
+        .build();
+config.setHttpClient(new ApacheGSalaryHttpClient(customClient));
+```
+
 ## Make A Request
 
 ### POST request example
